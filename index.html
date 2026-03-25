@@ -743,6 +743,8 @@
         .project-links {
             display: flex;
             gap: 8px;
+
+
         }
 
         .proj-link {
@@ -763,6 +765,187 @@
             border-color: var(--accent);
             color: var(--accent);
             background: rgba(137, 207, 240, 0.05);
+        }
+
+        .btn-project-details {
+            margin-top: auto;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(12, 245, 187, 0.08);
+            color: var(--accent);
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s, transform 0.15s;
+        }
+
+        .btn-project-details:hover {
+            border-color: var(--accent);
+            background: rgba(12, 245, 187, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .btn-project-details:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        body.light-mode .btn-project-details {
+            background: rgba(8, 163, 125, 0.1);
+        }
+
+        .project-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1rem, 4vw, 2rem);
+            background: rgba(5, 6, 8, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        body.light-mode .project-modal-overlay {
+            background: rgba(26, 32, 30, 0.45);
+        }
+
+        .project-modal-overlay.is-open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .project-modal {
+            position: relative;
+            width: min(640px, 100%);
+            max-height: min(85vh, 720px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+            transform: translateY(12px) scale(0.98);
+            transition: transform 0.28s ease;
+        }
+
+        .project-modal-overlay.is-open .project-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .project-modal__close {
+            position: absolute;
+            top: 12px;
+            right: 22px;
+            z-index: 2;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-card2);
+            color: var(--text);
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+
+        .project-modal__close:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .project-modal__close:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .project-modal__body {
+            overflow-y: auto;
+            padding: 2.25rem 2rem 2rem;
+            scrollbar-gutter: stable;
+        }
+
+        .project-modal__body h3 {
+            font-family: var(--font-syne);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+            padding-right: 2.5rem;
+            line-height: 1.25;
+        }
+
+        .project-modal__section {
+            margin-bottom: 1.35rem;
+        }
+
+        .project-modal__section:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-modal__section strong {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-modal__section p,
+        .project-modal__section li {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .project-modal__section ul {
+            margin: 0;
+            padding-left: 1.15rem;
+        }
+
+        .project-modal__section li {
+            margin-bottom: 0.4rem;
+        }
+
+        .project-modal__links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .project-modal__links a {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+            word-break: break-word;
+        }
+
+        .project-modal__links a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        body.modal-open {
+            overflow: hidden;
         }
 
         #sobre {
@@ -1048,6 +1231,11 @@
             display: block;
         }
 
+        .project-modal__body li[data-lang="pt"],
+        .project-modal__body li[data-lang="en"] {
+            display: list-item;
+        }
+
         body.lang-en .lang-en-inline {
             display: inline;
         }
@@ -1109,6 +1297,7 @@
             .hero-stats {
                 gap: 1.5rem;
             }
+
         }
     </style>
 </head>
@@ -1328,211 +1517,235 @@
         <div class="container">
             <div class="section-label" data-lang="pt">Portfólio</div>
             <div class="section-label" data-lang="en">Portfolio</div>
+
             <h2 class="section-title reveal" data-lang="pt"><span>Projetos</span> de Destaque</h2>
             <h2 class="section-title reveal" data-lang="en">Featured <span>Projects</span></h2>
+
 
             <div class="projects-grid">
 
                 <div class="project-card reveal reveal-delay-1">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">01</div>
-                        <span class="project-label label-tech">Tech-Heavy</span>
-                    </div>
-                    <div class="project-icon">🏭</div>
-                    <h3 class="project-title">Industrial Production Optimizer</h3>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// PROBLEMA</strong>
-                        <strong data-lang="en">// PROBLEM</strong>
-                        <span data-lang="pt">Gestão de estoque limitado de matérias-primas sem visibilidade do plano de
-                            produção mais rentável.</span>
-                        <span data-lang="en">Managing limited raw material inventory without visibility into the most
-                            profitable production plan.</span>
-                    </div>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// SOLUÇÃO</strong>
-                        <strong data-lang="en">// SOLUTION</strong>
-                        <span data-lang="pt">Motor de otimização com Algoritmo Guloso que calcula instantaneamente o
-                            plano ideal para maximizar lucros.</span>
-                        <span data-lang="en">Optimization engine with a Greedy Algorithm that instantly calculates the
-                            ideal plan to maximize profits.</span>
-                    </div>
-                    <div class="project-stack">
-                        <span class="stack-tag">Java 21</span>
+                    <h3 class="project-title" id="project-card-title-sabore">
+
+                        <span data-lang="pt">Ecossistema Saborê (SGR)</span>
+                        <span data-lang="en">Saborê Ecosystem (SGR)</span>
+                    </h3>
+
+                    <p data-lang="pt"> Uma solução full-stack robusta que resolve a fragmentação de dados no setor
+                        gastronômico.
+                        Através de uma infraestrutura integrada, o sistema une frente de caixa, gestão de cozinha e
+                        pedidos de clientes em uma única plataforma. Projetado para alta escalabilidade, ele transforma
+                        processos manuais em uma operação digital fluida, garantindo sincronia em tempo real entre todos
+                        os setores do restaurante.</p>
+
+                    <p data-lang="en"> A robust full-stack solution that addresses data fragmentation in the food
+                        service industry. Through an integrated infrastructure, the system unifies front-of-house,
+                        kitchen management, and customer orders into a single platform. Designed for high scalability,
+                        it transforms manual processes into a digital, fluid operation, ensuring real-time
+                        synchronization across all restaurant sectors.</p>
+
+                    <div class="project-stack" aria-label="Tecnologias">
+                        <span class="stack-tag">Electron</span>
+                        <span class="stack-tag">Flask</span>
                         <span class="stack-tag">Spring Boot</span>
-                        <span class="stack-tag">Vue.js 3</span>
-                        <span class="stack-tag">H2 DB</span>
+                        <span class="stack-tag">Laravel</span>
+                        <span class="stack-tag">PostgreSQL</span>
                     </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ <span data-lang="pt">Lógica financeira em tempo real</span><span
-                                data-lang="en">Real-time financial logic</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link" title="GitHub">⟨/⟩</a>
-                        </div>
-                    </div>
+                    <button type="button" class="btn-project-details" data-project="sabore"
+                        aria-labelledby="project-card-title-sabore">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
                 </div>
 
+
                 <div class="project-card reveal reveal-delay-2">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">02</div>
-                        <span class="project-label label-ai">IA + Automação</span>
+                    <h3 class="project-title" id="project-card-title-industrial">Industrial Production Optimizer</h3>
+
+                    <p data-lang="pt">Este projeto demonstra o uso de Algoritmos Gulosos (Greedy Algorithms) aplicados à
+                        resolução de
+                        problemas complexos
+                        de
+                        logística e produção. Construído com um backend robusto em Spring Boot e uma interface reativa
+                        em Vue 3, o sistema
+                        processa composições de produtos (BOM) para entregar dashboards analíticos com alertas de
+                        escassez e otimização de
+                        recursos.</p>
+
+                    <p data-lang="en"> This project demonstrates the use of Greedy Algorithms applied to complex
+                        problems in logistics and production. Built with a robust backend in Spring Boot and a reactive
+                        interface in Vue 3, the system processes product compositions (BOM) to deliver analytical
+                        dashboards with shortage alerts and resource optimization.</p>
+
+
+                    <div class="project-stack" aria-label="Tecnologias">
+
+
+
+
+
+                        <span class="stack-tag">Java</span>
+                        <span class="stack-tag">Spring Boot</span>
+                        <span class="stack-tag">Vue 3</span>
+                        <span class="stack-tag">Greedy Algorithm</span>
                     </div>
-                    <div class="project-icon">🤖</div>
-                    <h3 class="project-title">Bot de Automação Workana</h3>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// PROBLEMA</strong>
-                        <strong data-lang="en">// PROBLEM</strong>
-                        <span data-lang="pt">Processo lento e manual de leitura de vagas e envio de propostas
-                            comerciais.</span>
-                        <span data-lang="en">Slow, manual process of reading job listings and sending commercial
-                            proposals.</span>
-                    </div>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// SOLUÇÃO</strong>
-                        <strong data-lang="en">// SOLUTION</strong>
-                        <span data-lang="pt">Bot com scraping em tempo real que usa IA (Gemini) para analisar requisitos
-                            e redigir propostas personalizadas automaticamente.</span>
-                        <span data-lang="en">Bot with real-time scraping that uses AI (Gemini) to analyze requirements
-                            and automatically draft personalized proposals.</span>
-                    </div>
-                    <div class="project-stack">
-                        <span class="stack-tag">Python</span>
-                        <span class="stack-tag">Playwright</span>
-                        <span class="stack-tag">Gemini API</span>
-                    </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ <span data-lang="pt">Drástica redução no tempo de
-                                resposta</span><span data-lang="en">Drastic reduction in response time</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link" title="GitHub">⟨/⟩</a>
-                        </div>
-                    </div>
+                    <button type="button" class="btn-project-details" data-project="industrial"
+                        aria-labelledby="project-card-title-industrial">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
                 </div>
 
                 <div class="project-card reveal reveal-delay-3">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">03</div>
-                        <span class="project-label label-data">Gestão de Dados</span>
+                    <h3 class="project-title" id="project-card-title-nuvem"><span data-lang="pt">Projeto Nuvem — Tarefas
+                            AWS</span><span data-lang="en">Cloud Project — AWS Tasks</span></h3>
+
+                    <p data-lang="pt"> Demonstração prática de infraestrutura moderna, utilizando Infraestrutura como
+                        Código (IaC) com Terraform para garantir
+                        um ambiente replicável e seguro na AWS. A solução resolve a necessidade de alta escalabilidade
+                        através de uma
+                        arquitetura que combina AWS ECS (Fargate) para o core do sistema e AWS Lambda para o
+                        processamento de eventos
+                        específicos, como a exportação de dados em CSV.</p>
+
+                    <p data-lang="en"> Practical demonstration of modern infrastructure, using Infrastructure as Code
+                        (IaC) with Terraform to ensure a replicable and secure environment in AWS. The solution
+                        addresses the need for high scalability through an architecture that combines AWS ECS (Fargate)
+                        for the core system and AWS Lambda for specific event processing, such as data export in CSV.
+                    </p>
+
+                    <div class="project-stack" aria-label="Tecnologias">
+                        <span class="stack-tag">AWS</span>
+                        <span class="stack-tag">Terraform</span>
+                        <span class="stack-tag">ECS Fargate</span>
+                        <span class="stack-tag">Lambda</span>
+                        <span class="stack-tag">RDS</span>
                     </div>
-                    <div class="project-icon">🏥</div>
-                    <h3 class="project-title">Sistema de Gestão USAFAS</h3>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// PROBLEMA</strong>
-                        <strong data-lang="en">// PROBLEM</strong>
-                        <span data-lang="pt">Duplicidade de cadastros e perda física de documentos em unidades de
-                            saúde.</span>
-                        <span data-lang="en">Duplicate records and physical document loss in healthcare units.</span>
-                    </div>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// SOLUÇÃO</strong>
-                        <strong data-lang="en">// SOLUTION</strong>
-                        <span data-lang="pt">Plataforma centralizada para fluxo documental com atualização em tempo
-                            real, extinguindo erros de cadastro.</span>
-                        <span data-lang="en">Centralized platform for document flow with real-time updates, eliminating
-                            registration errors.</span>
-                    </div>
-                    <div class="project-stack">
+                    <button type="button" class="btn-project-details" data-project="nuvem"
+                        aria-labelledby="project-card-title-nuvem">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
+                </div>
+
+                <div class="project-card reveal reveal-delay-1">
+                    <h3 class="project-title" id="project-card-title-usafas"><span data-lang="pt">Gestão
+                            USAFAs</span><span data-lang="en">USAFAs Management System</span></h3>
+
+                    <p data-lang="pt"> Gestão Inteligente para Saúde Pública: Uma plataforma completa que une Python e
+                        Django para resolver gargalos críticos
+                        de agendamento em unidades de saúde. O sistema oferece funcionalidades de perfil personalizado,
+                        localização de unidades
+                        por geoprocessamento e um sistema de marcação de consultas focado em acessibilidade e eficiência
+                        operacional.</p>
+
+                    <p data-lang="en"> Intelligent Health Management: A complete platform that combines Python and
+                        Django to address critical scheduling bottlenecks in public health units. The system offers
+                        personalized profile features, unit location by geoprocessing, and a consultation scheduling
+                        system focused on accessibility and operational efficiency.</p>
+
+                    <div class="project-stack" aria-label="Tecnologias">
                         <span class="stack-tag">Python</span>
                         <span class="stack-tag">Django</span>
                         <span class="stack-tag">React</span>
                         <span class="stack-tag">SQL</span>
                     </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ <span data-lang="pt">Zero duplicidade de cadastros</span><span
-                                data-lang="en">Zero duplicate records</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link" title="GitHub">⟨/⟩</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-card reveal reveal-delay-1">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">04</div>
-                        <span class="project-label label-data">Desktop App</span>
-                    </div>
-                    <div class="project-icon">🍱</div>
-                    <h3 class="project-title">Saborê — <span data-lang="pt">Gestão de Restaurante</span><span
-                            data-lang="en">Restaurant Manager</span></h3>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// SOLUÇÃO</strong>
-                        <strong data-lang="en">// SOLUTION</strong>
-                        <span data-lang="pt">Aplicação Desktop Full Stack para controle de pedidos, caixa e fluxo
-                            operacional em tempo real.</span>
-                        <span data-lang="en">Full Stack desktop app for real-time order management, cash control, and
-                            operational flow.</span>
-                    </div>
-                    <div class="project-stack">
-                        <span class="stack-tag">Electron</span>
-                        <span class="stack-tag">Python Flask</span>
-                        <span class="stack-tag">SQL</span>
-                    </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ <span data-lang="pt">Redução de erros operacionais</span><span
-                                data-lang="en">Reduced operational errors</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link">⟨/⟩</a>
-                        </div>
-                    </div>
+                    <button type="button" class="btn-project-details" data-project="usafas"
+                        aria-labelledby="project-card-title-usafas">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
                 </div>
 
                 <div class="project-card reveal reveal-delay-2">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">05</div>
-                        <span class="project-label label-ml">Machine Learning</span>
-                    </div>
-                    <div class="project-icon">📈</div>
-                    <h3 class="project-title"><span data-lang="pt">Predição de Crédito</span><span data-lang="en">Credit
-                            Risk Prediction</span></h3>
-                    <div class="project-problem">
-                        <strong data-lang="pt">// SOLUÇÃO</strong>
-                        <strong data-lang="en">// SOLUTION</strong>
-                        <span data-lang="pt">Pipeline de Data Mining para classificar perfis de risco financeiro,
-                            identificando bons vs. maus pagadores.</span>
-                        <span data-lang="en">Data Mining pipeline to classify financial risk profiles, identifying good
-                            vs. bad payers.</span>
-                    </div>
-                    <div class="project-stack">
+                    <h3 class="project-title" id="project-card-title-pizzaria"><span data-lang="pt">Menu Digital —
+                            Pizzaria Boulevard</span><span data-lang="en">Digital Menu — Pizzaria Boulevard</span></h3>
+
+                    <p data-lang="pt"> Solução de digitalização comercial projetada para eliminar erros em pedidos
+                        manuais e reduzir drasticamente as filas de
+                        espera. O projeto vai além de um simples cardápio, utilizando Machine Learning (TensorFlow) para
+                        analisar dados e prever
+                        a demanda da pizzaria, permitindo uma gestão de estoque e pessoal muito mais inteligente.</p>
+
+                    <p data-lang="en"> Commercial digitization solution designed to eliminate manual ordering errors and
+                        drastically reduce waiting lines. The project goes beyond a simple menu, using Machine Learning
+                        (TensorFlow) to analyze data and predict demand for the pizzeria, allowing for much more
+                        intelligent stock and personnel management.</p>
+
+                    <div class="project-stack" aria-label="Tecnologias">
+                        <span class="stack-tag">React Native</span>
+                        <span class="stack-tag">Expo</span>
+                        <span class="stack-tag">TensorFlow</span>
                         <span class="stack-tag">Python</span>
-                        <span class="stack-tag">Pandas</span>
-                        <span class="stack-tag">Scikit-learn</span>
                     </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ <span data-lang="pt">Classificação preditiva de risco</span><span
-                                data-lang="en">Predictive risk classification</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link">⟨/⟩</a>
-                        </div>
-                    </div>
+                    <button type="button" class="btn-project-details" data-project="pizzaria"
+                        aria-labelledby="project-card-title-pizzaria">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
                 </div>
 
                 <div class="project-card reveal reveal-delay-3">
-                    <div style="display:flex; justify-content:space-between; align-items:start">
-                        <div class="project-number">06</div>
-                        <span class="project-label label-tech">Portfólio Acadêmico</span>
-                    </div>
-                    <div class="project-icon">📚</div>
-                    <h3 class="project-title"><span data-lang="pt">Portfólio FATEC</span><span data-lang="en">FATEC
-                            Portfolio</span></h3>
-                    <div class="project-problem">
-                        <span data-lang="pt">Compilado de projetos desenvolvidos ao longo de 6 semestres na FATEC —
-                            cobrindo Web, Mobile, Cloud, IoT e IA.</span>
-                        <span data-lang="en">Collection of projects developed across 6 semesters at FATEC — covering
-                            Web, Mobile, Cloud, IoT, and AI.</span>
-                    </div>
-                    <div class="project-stack">
+                    <h3 class="project-title" id="project-card-title-fatec"><span data-lang="pt">Portfólio FATEC Praia
+                            Grande</span><span data-lang="en">FATEC Praia Grande Portfolio</span></h3>
+
+
+                    <p data-lang="pt"> O registro consolidado da minha trajetória acadêmica e evolução técnica como
+                        desenvolvedor. Com 42 disciplinas
+                        concluídas e foco prático em engenharia , o repositório demonstra o domínio de um amplo espectro
+                        tecnológico, abrangendo
+                        desde a Engenharia de Software e Arquitetura Modular até a implementação de soluções em
+                        Cloud/DevOps e Inteligência
+                        Artificial.</p>
+                    <p data-lang="en"> The consolidated record of my academic and technical development as a developer.
+                        With 42 courses completed and practical focus on engineering, the repository demonstrates
+                        mastery of a wide technological spectrum, encompassing from Software Engineering and Modular
+                        Architecture to the implementation of solutions in Cloud/DevOps and Artificial Intelligence.</p>
+
+
+
+                    <div class="project-stack" aria-label="Tecnologias">
                         <span class="stack-tag">Java</span>
                         <span class="stack-tag">Kotlin</span>
                         <span class="stack-tag">PHP</span>
                         <span class="stack-tag">C++</span>
                         <span class="stack-tag">AWS</span>
                     </div>
-                    <div class="project-footer">
-                        <span class="project-impact">⚡ 42 <span data-lang="pt">disciplinas concluídas</span><span
-                                data-lang="en">completed courses</span></span>
-                        <div class="project-links">
-                            <a href="https://github.com/iagob2" target="_blank" class="proj-link">⟨/⟩</a>
-                        </div>
+                    <button type="button" class="btn-project-details" data-project="fatec"
+                        aria-labelledby="project-card-title-fatec">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
+                </div>
+
+                <div class="project-card reveal reveal-delay-1">
+                    <h3 class="project-title" id="project-card-title-python"><span data-lang="pt">Mundos de Python —
+                            Desafios</span><span data-lang="en">Python Worlds — Challenges</span></h3>
+
+                    <p data-lang="pt"> Este projeto reúne uma coleção extensiva de algoritmos desenvolvidos durante o
+                        curso de Gustavo Guanabara (Curso em
+                        Vídeo). Através de mais de uma centena de exercícios que foram resolvidos com sucesso, exercitei
+                        a capacidade de pensar logicamente para resolver
+                        problemas de diversos níveis de complexidade, estabelecendo uma fundação robusta para o
+                        desenvolvimento de sistemas mais
+                        complexos e inteligentes em Python.</p>
+
+                    <p data-lang="en"> This project brings together an extensive collection of algorithms developed
+                        during the course of Gustavo Guanabara (Curso em
+                        Vídeo). Through more than a hundred exercises that were successfully solved, I exercised the
+                        ability to think logically to solve problems of various levels of complexity, establishing a
+                        robust foundation for the development of more complex and intelligent systems in Python.</p>
+
+                    <div class="project-stack" aria-label="Tecnologias">
+                        <span class="stack-tag">Python</span>
+                        <span class="stack-tag">Algoritmos</span>
+                        <span class="stack-tag">Estruturas de dados</span>
                     </div>
+                    <button type="button" class="btn-project-details" data-project="python"
+                        aria-labelledby="project-card-title-python">
+                        <span data-lang="pt">Ver detalhes</span>
+                        <span data-lang="en">View details</span>
+                    </button>
                 </div>
 
             </div>
@@ -1726,6 +1939,15 @@
         </div>
     </section>
 
+    <!-- Modal de detalhes dos projetos (conteúdo alinhado a meu_perfil/projetos.md) -->
+    <div id="projectModalOverlay" class="project-modal-overlay" role="presentation" aria-hidden="true">
+        <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+            <button type="button" class="project-modal__close" id="projectModalClose" aria-label="Fechar"
+                style="margin-left: 100px;"> ✕ </button>
+            <div class="project-modal__body" id="projectModalBody"></div>
+        </div>
+    </div>
+
     <footer>
         <p>
             <span data-lang="pt">Desenvolvido por </span>
@@ -1784,6 +2006,243 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const PROJECT_MODAL_HTML = {
+            sabore: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Ecossistema Saborê (SGR — Sistema de Gestão de Restaurantes)</span>
+                    
+                <span data-lang="en">Saborê Ecosystem (SGR — Restaurant Management System)</span></h3>
+
+                <div class="project-modal__section">
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span></sapn> 
+
+                    <p data-lang="pt">Plataforma completa de marketplace e gestão gastronômica para digitalizar a conexão entre restaurantes e clientes. O ecossistema resolve a fragmentação de dados, unindo frente de caixa, gestão de cozinha e pedidos de clientes em uma infraestrutura integrada.</p>
+                    <p data-lang="en">A full marketplace and restaurant-management platform that digitizes how restaurants and customers connect. It tackles data fragmentation by uniting front-of-house, kitchen operations, and customer orders in one integrated stack.</p>
+                </div>
+                <div class="project-modal__section">
+                    <span data-lang="pt"><strong>Destaques técnicos e arquitetura</strong></span><span data-lang="en"><strong>Technical highlights &amp; architecture</strong></span></sapn>
+                 
+                    <ul>
+                        <li><span data-lang="pt"><strong>SGR Desktop:</strong> multiplatform Electron app with a vanilla JS/CSS frontend and a smart Flask (Python) proxy for metrics aggregation, data parsing, and connectivity diagnostics.</span><span data-lang="en"><strong>SGR Desktop:</strong> multiplatform Electron app with a vanilla JS/CSS frontend and a smart Flask (Python) proxy for metrics aggregation, data parsing, and connectivity diagnostics.</span></li>
+
+                        <li><span data-lang="pt"><strong>Backend Restaurante API:</strong> transactional core in Java Spring Boot with PostgreSQL; session-based auth, rich domain persistence, and file storage.</span><span data-lang="en"><strong>Backend Restaurante API:</strong> transactional core in Java Spring Boot with PostgreSQL; session-based auth, rich domain persistence, and file storage.</span></li>
+
+                        <li><span data-lang="pt"><strong>Cozinha Saborê:</strong> high-throughput Laravel ops panel (Blade + Tailwind) for real-time order status updates and menu management.</span><span data-lang="en"><strong>Cozinha Saborê:</strong> high-throughput Laravel ops panel (Blade + Tailwind) for real-time order status updates and menu management.</span></li>
+
+                    
+                       
+                    </ul>
+                </div>
+                <div class="project-modal__section project-modal__links">
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span></sapn> 
+                    
+                    <a href="https://github.com/iagob2/backend-restaurante" target="_blank" rel="noopener noreferrer">API (backend-restaurante)</a>
+                    <a href="https://github.com/iagob2/SGR-Desktop" target="_blank" rel="noopener noreferrer">Desktop (SGR-Desktop)</a>
+                    <a href="https://github.com/iagob2/cozinha-sabore" target="_blank" rel="noopener noreferrer">Cozinha (cozinha-sabore)</a>
+                    <a href="https://github.com/iagob2/sabore" target="_blank" rel="noopener noreferrer">Marketplace (sabore)</a>
+                </div>
+            `,
+            industrial: `
+                <h3 id="projectModalTitle">Industrial Production Optimizer</h3>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span></sapn> 
+                   
+                    <p data-lang="pt">Playground de planejamento para fábricas de móveis que resolve o desafio de maximização de lucro sob restrições severas de estoque. O sistema automatiza a decisão do que produzir para reduzir desperdício de matéria-prima.</p>
+                    <p data-lang="en">A furniture-factory planning playground focused on profit maximization under tight inventory constraints. It automates what-to-produce decisions to cut raw-material waste.</p>
+                </div>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Destaques técnicos</strong></span><span data-lang="en"><strong>Technical highlights</strong></span></sapn> 
+
+                   
+                    <ul>
+                        <li><span data-lang="pt"><strong>Otimização:</strong> greedy algorithm in the backend that processes product compositions (BOM/recipes) and recommends an ideal production plan.</span><span data-lang="en"><strong>Optimization:</strong> greedy algorithm in the backend that processes product compositions (BOM/recipes) and recommends an ideal production plan.</span></li>
+
+                        <li><span data-lang="pt"><strong>Stack:</strong> Spring Boot (REST) plus a reactive Vue 3 + Vite frontend with stock consumption dashboards and scarcity alerts.</span><span data-lang="en"><strong>Stack:</strong> Spring Boot (REST) plus a reactive Vue 3 + Vite frontend with stock consumption dashboards and scarcity alerts.</span></li>
+
+                    </ul>
+                </div>
+                <div class="project-modal__section project-modal__links">
+
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span>
+                   
+                    <a href="https://github.com/iagob2/Industrial-optimizer" target="_blank" rel="noopener noreferrer">Repositório Industrial Optimizer</a>
+                </div>
+            `,
+            nuvem: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Projeto Nuvem: Sistema de Tarefas AWS</span><span data-lang="en">Cloud Project: AWS Task System</span></h3>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span>
+                    
+                    <p data-lang="pt">Sistema de gerenciamento de tarefas com arquitetura serverless e containerizada, priorizando alta disponibilidade, escalabilidade e baixo acoplamento.</p>
+                    <p data-lang="en">A task management system built on a serverless, containerized architecture emphasizing high availability, scalability, and loose coupling.</p>
+                </div>
+                <div class="project-modal__section">
+                  
+                    <span data-lang="pt"><strong>Destaques técnicos</strong></span>
+                    <span data-lang="en"><strong>Technical highlights</strong></span>
+                 
+                    <ul>
+
+                        <li><span data-lang="pt"><strong>IaC:</strong> provisionamento automatizado com Terraform.</span><span data-lang="en"><strong>IaC:</strong> automated provisioning with Terraform.</span></li>
+                        
+                        <li><span data-lang="pt"><strong>Arquitetura:</strong> AWS ECS (Fargate) para o backend, AWS Lambda para eventos específicos (ex.: geração de CSVs) e API Gateway para orquestração de rotas.</span><span data-lang="en"><strong>Architecture:</strong> AWS ECS (Fargate) for the backend, AWS Lambda for targeted event processing (e.g., CSV generation), and API Gateway for route orchestration.</span></li>
+                       
+                        <li><span data-lang="pt"><strong>Dados e observabilidade:</strong> RDS MySQL e monitoramento com Grafana.</span><span data-lang="en"><strong>Data &amp; observability:</strong> RDS MySQL and Grafana-backed monitoring.</span></li>
+                       
+                    </ul>
+                </div>
+                <div class="project-modal__section project-modal__links">
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span></sapn> 
+
+                    
+                    <a href="https://github.com/iagob2/projeto_nuvem" target="_blank" rel="noopener noreferrer">Repositório Projeto Nuvem</a>
+                </div>
+            `,
+            usafas: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Sistema de Gestão de Atendimento USAFAs</span><span data-lang="en">USAFAs Service Management System</span></h3>
+                <div class="project-modal__section">
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span></sapn> 
+
+                    <p data-lang="pt">Solução voltada à saúde pública para as Unidades de Saúde da Família de Praia Grande/SP. O software otimiza o fluxo de atendimento ao cidadão e reduz gargalos físicos de agendamento.</p>
+                    <p data-lang="en">A public-health oriented solution for Family Health Units in Praia Grande/SP. It streamlines citizen care flow and reduces physical bottlenecks in scheduling.</p>
+                </div>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Destaques técnicos</strong></span><span data-lang="en"><strong>Technical highlights</strong></span>
+                    <ul>
+                        <li><span data-lang="pt"><strong>Core:</strong> Python/Django com gestão de perfis, cartões de saúde virtuais e geolocalização de unidades.</span><span data-lang="en"><strong>Core:</strong> Python/Django managing user profiles, virtual health cards, and unit geolocation.</span></li>
+                       
+                        <li><span data-lang="pt"><strong>Funcionalidades:</strong> agendamento de consultas e painel administrativo para dados sensíveis de pacientes.</span><span data-lang="en"><strong>Features:</strong> appointment scheduling and an admin panel for sensitive patient data.</span></li>
+                        
+                    </ul>
+                </div>
+                <div class="project-modal__section project-modal__links">
+
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span></sapn> 
+                   
+                    <a href="https://github.com/iagob2/USAFAs" target="_blank" rel="noopener noreferrer">Repositório USAFAs</a>
+                </div>
+            `,
+            pizzaria: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Menu Digital Pizzaria Boulevard</span><span data-lang="en">Digital Menu — Pizzaria Boulevard</span></h3>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span>
+                
+                    <p data-lang="pt">Projeto de digitalização comercial para reduzir filas e erros em pedidos manuais em um estabelecimento real.</p>
+                    <p data-lang="en">A commercial digitization project to cut queues and manual ordering errors in a real venue.</p>
+                </div>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Destaques técnicos</strong></span><span data-lang="en"><strong>Technical highlights</strong></span>
+                    
+                    <ul>
+
+                        <li><span data-lang="pt"><strong>Mobile:</strong> React Native (Expo) para Android e iOS.</span><span data-lang="en"><strong>Mobile:</strong> React Native (Expo) for Android and iOS.</span></li>
+
+                        <li><span data-lang="pt"><strong>Dados:</strong> integração de Machine Learning (TensorFlow + Python) para análise e previsão de demanda.</span><span data-lang="en"><strong>Data:</strong> ML integration (TensorFlow + Python) for demand analysis and forecasting.</span></li>
+
+                       
+                    </ul>
+                </div>
+                <div class="project-modal__section project-modal__links">
+
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span></sapn> 
+                  
+                    <a href="https://github.com/iagob2/Pizzaria-App" target="_blank" rel="noopener noreferrer">Repositório Pizzaria App</a>
+                </div>
+            `,
+            fatec: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Portfólio FATEC Praia Grande (DSM)</span><span data-lang="en">FATEC Praia Grande Portfolio (DSM)</span></h3>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span>
+                   
+                    <p data-lang="pt">Centralizador da evolução técnica durante a graduação em Desenvolvimento de Software Multiplataforma. Contém mais de 42 disciplinas concluídas com foco prático em engenharia.</p>
+                    <p data-lang="en">A single place documenting technical growth through the Multiplatform Software Development degree — 42 completed courses with a hands-on engineering focus.</p>
+                </div>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Áreas</strong></span><span data-lang="en"><strong>Focus areas</strong></span>
+                   
+                    <p data-lang="pt">Engenharia de Software, Cloud/DevOps, arquitetura modular, Mobile, Banco de Dados (SQL/NoSQL) e IA.</p>
+                    <p data-lang="en">Software engineering, Cloud/DevOps, modular architecture, Mobile, Databases (SQL/NoSQL), and AI.</p>
+                </div>
+                <div class="project-modal__section project-modal__links">
+
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span>
+                 
+                    <a href="https://github.com/iagob2/Portifolio-FatecPg" target="_blank" rel="noopener noreferrer">Repositório Portfólio FATEC</a>
+                </div>
+            `,
+            python: `
+                <h3 id="projectModalTitle"><span data-lang="pt">Desafios de Lógica: Mundos de Python</span><span data-lang="en">Logic Challenges: Python Worlds</span></h3>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Visão geral</strong></span><span data-lang="en"><strong>Overview</strong></span>
+                   
+                    <p data-lang="pt">Consolidação de fundamentos de programação por meio da resolução de mais de 100 desafios lógicos (Curso em Vídeo — Gustavo Guanabara).</p>
+                    <p data-lang="en">Programming fundamentals consolidated through 100+ logic challenges (Curso em Vídeo — Gustavo Guanabara).</p>
+                </div>
+                <div class="project-modal__section">
+
+                    <span data-lang="pt"><strong>Destaques</strong></span><span data-lang="en"><strong>Highlights</strong></span>
+                 
+                    <p data-lang="pt">Ênfase em estruturas de dados, manipulação de strings, tratamento de erros e lógica algorítmica pura em Python.</p>
+                    <p data-lang="en">Emphasis on data structures, string handling, error handling, and pure algorithmic logic in Python.</p>
+                </div>
+                <div class="project-modal__section project-modal__links">
+
+                    <span data-lang="pt"><strong>Links</strong></span><span data-lang="en"><strong>Links</strong></span>
+                    
+                    <a href="https://github.com/iagob2/lista_de_desafios_python" target="_blank" rel="noopener noreferrer">Repositório Desafios Python</a>
+                </div>
+            `
+        };
+
+        (function initProjectModals() {
+            const overlay = document.getElementById('projectModalOverlay');
+            const bodyEl = document.getElementById('projectModalBody');
+            const closeBtn = document.getElementById('projectModalClose');
+            const modalPanel = overlay ? overlay.querySelector('.project-modal') : null;
+            if (!overlay || !bodyEl || !closeBtn || !modalPanel) return;
+
+            function openModal(projectKey) {
+                const html = PROJECT_MODAL_HTML[projectKey];
+                if (!html) return;
+                bodyEl.innerHTML = html;
+                overlay.classList.add('is-open');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+                closeBtn.focus();
+            }
+
+            function closeModal() {
+                overlay.classList.remove('is-open');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+                bodyEl.innerHTML = '';
+            }
+
+            document.querySelectorAll('.btn-project-details[data-project]').forEach(btn => {
+                btn.addEventListener('click', () => openModal(btn.getAttribute('data-project')));
+            });
+
+            closeBtn.addEventListener('click', closeModal);
+
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) closeModal();
+            });
+
+            modalPanel.addEventListener('click', (e) => e.stopPropagation());
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+            });
+        })();
 
         const sections = document.querySelectorAll('section[id]');
         const navLinks = document.querySelectorAll('nav a');

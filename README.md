@@ -37,6 +37,10 @@ Abra o arquivo `index.html` no navegador.
 - `meu_perfil/sobre_mim.md`: **fonte da verdade** do perfil profissional.
 
 ---
+## Site 
+**Site_web**:https://iagob2.github.io/iagob2.github.dev/
+
+---
 
 ## Contato
 
